@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Document;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -12,7 +13,15 @@ class ProjectController extends Controller
     public function dashboard()
     {
         $health = $this->checkSystemIntegrity();
-        return view('dashboard', compact('health'));
+        $totalProjects = Project::count();
+        $totalDocuments = Document::count();
+        $recentProjects = Project::query()
+            ->withCount('documents')
+            ->latest()
+            ->take(5)
+            ->get();
+
+        return view('dashboard', compact('health', 'totalProjects', 'totalDocuments', 'recentProjects'));
     }
 
     private function checkSystemIntegrity(): array

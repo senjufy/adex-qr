@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Manager — User Manual & Operational Guide</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    @page {
+      size: A4;
+      margin: 16mm 15mm 16mm 15mm;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+      line-height: 1.5;
+      font-size: 9.5pt;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Cover / Header Banner */
+    .header-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      break-inside: avoid;
+    }
+
+    .header-title-area h1 {
+      font-size: 20pt;
+      font-weight: 800;
+      margin: 0 0 4px 0;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .header-title-area p {
+      font-size: 10pt;
+      color: #94a3b8;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      font-size: 8pt;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #22c55e;
+      border-radius: 50%;
+    }
+
+    .doc-meta-badge {
+      text-align: right;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .doc-meta-badge .label {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .doc-meta-badge .value {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    /* Live Domain Strip */
+    .domain-strip {
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+      break-inside: avoid;
+    }
+
+    .domain-strip strong {
+      color: #166534;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .domain-link {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #86efac;
+    }
+
+    /* Headings */
+    h2 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 5px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #1e293b;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      break-after: avoid;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 8.5pt;
+      break-inside: avoid;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+    }
+
+    td {
+      padding: 7px 10px;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Code / Monospace */
+    code {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 8pt;
+      background-color: #f1f5f9;
+      color: #0369a1;
+      padding: 2px 4px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    pre {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 7.5pt;
+      line-height: 1.4;
+      overflow-x: auto;
+      margin: 10px 0 14px 0;
+      break-inside: avoid;
+    }
+
+    /* Cards and Callouts */
+    .alert-box {
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 8.5pt;
+      break-inside: avoid;
+    }
+
+    .alert-danger {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .alert-info {
+      background-color: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+      break-inside: avoid;
+    }
+
+    .feature-card {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .feature-card h4 {
+      margin: 0 0 4px 0;
+      font-size: 9pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 8pt;
+      color: #64748b;
+    }
+
+    .step-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 8px 0;
+    }
+
+    .step-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 6px;
+      font-size: 8.5pt;
+    }
+
+    .step-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7pt;
+      font-weight: bold;
+    }
+
+    .faq-item {
+      background-color: #f8fafc;
+      border-left: 3px solid #2563eb;
+      border-radius: 0 8px 8px 0;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+
+    .faq-question {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+      font-size: 9pt;
+    }
+
+    .faq-answer {
+      color: #475569;
+      font-size: 8pt;
+      margin: 0;
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 7.5pt;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      break-inside: avoid;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <div class="header-banner">
+    <div class="header-title-area">
+      <div class="badge-pill">
+        <span class="status-dot"></span>
+        Verified Safe &bull; Industrial Documentation Platform
+      </div>
+      <h1>QR Manager</h1>
+      <p>Operational Manual & User Guide &bull; <strong>qr.adexgroupe.com</strong></p>
+    </div>
+    <div class="doc-meta-badge">
+      <div class="label">Live Web Address</div>
+      <div class="value">qr.adexgroupe.com</div>
+    </div>
+  </div>
+
+  <!-- Live Domain Strip -->
+  <div class="domain-strip">
+    <strong>🌐 Official Production URL:</strong>
+    <span class="domain-link">https://qr.adexgroupe.com</span>
+  </div>
+
+  <!-- 1. Overview & Architecture -->
+  <h2>1. Overview & Architecture</h2>
+  <p>
+    <strong>QR Manager</strong> (hosted at <strong><code>qr.adexgroupe.com</code></strong>) connects physical machinery, factory workstations, and warehouse assemblies directly to up-to-date PDF documents via durable, industrial QR codes.
+  </p>
+
+  <div class="grid-2">
+    <div class="feature-card">
+      <h4>📁 Project Containers</h4>
+      <p>The primary identity anchor tied to physical equipment. Holds the SOP Number, Project Name, and permanent routing slug (<code>https://qr.adexgroupe.com/p/{slug}</code>).</p>
+    </div>
+    <div class="feature-card">
+      <h4>📄 Document Management</h4>
+      <p>Technical PDFs attached to a parent project. Updating or adding new files never changes or breaks the physical QR label.</p>
+    </div>
+  </div>
+
+  <pre>
+┌─────────────────────────────────────────────────────────────┐
+│                    PROJECT (Container)                      │
+│   • Name (e.g. "Centrifugal Pump Assembly")                 │
+│   • SOP Number (e.g. "SOP-ENG-042")                         │
+│   • Permanent Slug (e.g. "sop-eng-042-pump-assembly")       │
+│   • Permanent QR Target: https://qr.adexgroupe.com/p/{slug} │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+               ┌───────────────┴───────────────┐
+               ▼                               ▼
+    ┌────────────────────┐          ┌────────────────────┐
+    │     Document 1     │          │     Document 2     │
+    │  • User Manual PDF │          │  • Schematics PDF  │
+    │  • Target: /d/slug │          │  • Target: /d/slug │
+    └────────────────────┘          └────────────────────┘</pre>
+
+  <!-- 2. Access & Authentication -->
+  <h2>2. Access & Authentication</h2>
+  <p>
+    The platform employs a role-separated security model to ensure administrative control while providing zero-friction access for technicians on the shop floor.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Interface</th>
+        <th>URL / Route</th>
+        <th>Auth Required</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Admin Dashboard</strong></td>
+        <td><code>https://qr.adexgroupe.com/</code></td>
+        <td>Yes (Master Password)</td>
+        <td>System overview, navigation, and integrity status</td>
+      </tr>
+      <tr>
+        <td><strong>Projects Admin</strong></td>
+        <td><code>https://qr.adexgroupe.com/projects/*</code></td>
+        <td>Yes (Master Password)</td>
+        <td>Create/edit projects & generate QR print sheets</td>
+      </tr>
+      <tr>
+        <td><strong>Documents Admin</strong></td>
+        <td><code>https://qr.adexgroupe.com/documents/*</code></td>
+        <td>Yes (Master Password)</td>
+        <td>Upload PDF files with SOP autocomplete search</td>
+      </tr>
+      <tr>
+        <td><strong>Project Landing Viewer</strong></td>
+        <td><code>https://qr.adexgroupe.com/p/{slug}</code></td>
+        <td><strong>No (Public)</strong></td>
+        <td>Mobile-friendly file browser for shop floor technicians</td>
+      </tr>
+      <tr>
+        <td><strong>Direct Document Stream</strong></td>
+        <td><code>https://qr.adexgroupe.com/d/{slug}</code></td>
+        <td><strong>No (Public)</strong></td>
+        <td>Inline browser PDF streaming and viewing</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert-box alert-info">
+    <div><strong>🔑 Admin Login:</strong> Access management routes at <code>https://qr.adexgroupe.com/login</code> using the system password configured in <code>.env</code> under <code>ADMIN_PASSWORD</code>.</div>
+  </div>
+
+  <!-- Page Break for clean layout -->
+  <div class="page-break"></div>
+
+  <!-- 3. Dashboard & Integrity Monitor -->
+  <h2>3. Dashboard & Integrity Monitor</h2>
+  <p>
+    The main dashboard at <code>qr.adexgroupe.com</code> provides immediate operational shortcuts and actively monitors QR route integrity:
+  </p>
+  <div class="grid-2">
+    <div class="feature-card">
+      <h4>🛡️ Route Integrity Status</h4>
+      <p>Continuous verification that permanent routes (<code>/p/{slug}</code> & <code>/d/{slug}</code>) remain functional, guaranteeing that physical field labels never point to 404 dead ends.</p>
+    </div>
+    <div class="feature-card">
+      <h4>⚡ Quick Action Cards</h4>
+      <p>Direct 1-click access to <em>Project List</em>, <em>Create Project</em>, <em>All Documents</em>, and <em>Upload Document</em>.</p>
+    </div>
+  </div>
+
+  <!-- 4. Project Management -->
+  <h2>4. Project Management</h2>
+  <h3>Creating a New Project</h3>
+  <ul class="step-list">
+    <li>Navigate to <strong>Dashboard &gt; Create Project</strong> (or <code>https://qr.adexgroupe.com/projects/create</code>).</li>
+    <li>Enter the <strong>Project Name</strong> (e.g., <em>High-Pressure Valve Assembly</em>).</li>
+    <li>Enter the <strong>SOP Number</strong> (e.g., <em>SOP-MEC-109</em>).</li>
+    <li>Optionally add a <strong>Description</strong> with technical notes or equipment specifications.</li>
+    <li>Click <strong>Create Project</strong>. The permanent routing slug and Level-H QR code pointing to <code>https://qr.adexgroupe.com/p/{slug}</code> are generated immediately.</li>
+  </ul>
+
+  <div class="alert-box alert-danger">
+    <div>
+      <strong>⚠️ Project Deletion Policy:</strong> To protect physical labels deployed on machinery and warehouse inventory, direct deletion is restricted in the user interface. Contact the Software / IT Department to decommission projects.
+    </div>
+  </div>
+
+  <!-- 5. Document Management -->
+  <h2>5. Document Management</h2>
+  <h3>Uploading a Technical PDF</h3>
+  <ul class="step-list">
+    <li>Navigate to <strong>Dashboard &gt; Add Document</strong> (or <code>https://qr.adexgroupe.com/documents/create</code>).</li>
+    <li>Provide a descriptive <strong>Title</strong> (e.g., <em>Hydraulic Maintenance Guide Rev 3</em>).</li>
+    <li>In the <strong>Project / SOP Search</strong> field, type the SOP number or name to select the parent project via instant autocomplete.</li>
+    <li>Attach the <code>.pdf</code> file and click <strong>Create Document</strong>.</li>
+  </ul>
+
+  <!-- 6. QR Code Generation & Printing -->
+  <h2>6. QR Code Generation & Industrial Printing</h2>
+  <p>
+    All QR codes use <strong>Level H Error Correction (30% redundancy)</strong> to ensure readability in demanding industrial settings with dust, grease, or surface scuffs.
+  </p>
+
+  <div class="grid-2">
+    <div class="feature-card">
+      <h4>🏷️ Single Label Print</h4>
+      <p>From the Project List, click <strong>Print QR</strong>. Formats a dual-panel label (left: QR targeting <code>qr.adexgroupe.com/p/{slug}</code>; right: QR + Company Logo) ready for adhesive label printers.</p>
+    </div>
+    <div class="feature-card">
+      <h4>📑 Bulk Label Print</h4>
+      <p>Click <strong>Bulk Print QRs</strong> to generate a complete batch print sheet for all registered projects in the system on standard A4 / Letter paper.</p>
+    </div>
+  </div>
+
+  <!-- 7. Field & Warehouse Worker Workflow -->
+  <h2>7. Field & Warehouse Worker Workflow</h2>
+  <p>
+    Technicians and operators require <strong>no account or login</strong> to view documentation on the plant floor:
+  </p>
+  <ul class="step-list">
+    <li><strong>Scan:</strong> Scan the QR label using any smartphone camera, tablet, or industrial scanner.</li>
+    <li><strong>Browse:</strong> The browser opens the responsive <strong>Project Landing Page</strong> (<code>https://qr.adexgroupe.com/p/{slug}</code>) displaying the equipment name, SOP code, and available PDFs.</li>
+    <li><strong>View:</strong> Tap <strong>View File</strong> to open the PDF inline with pinch-to-zoom and download support.</li>
+  </ul>
+
+  <!-- 8. Permanent Route Integrity -->
+  <h2>8. Permanent Route Integrity</h2>
+  <p>
+    Physical labels on equipment are permanent hardware assets. The routing patterns <code>https://qr.adexgroupe.com/p/{slug}</code> and <code>https://qr.adexgroupe.com/d/{slug}</code> are immutable to guarantee lifetime reliability.
+  </p>
+
+  <!-- 9. Troubleshooting & Support -->
+  <h2>9. Troubleshooting & Support</h2>
+
+  <div class="faq-item">
+    <div class="faq-question">Q: How do I update a PDF when an SOP is revised?</div>
+    <div class="faq-answer">
+      Navigate to <strong>All Documents &gt; Add Document</strong> at <code>qr.adexgroupe.com</code> to upload the revised file under the same project, or edit the existing document record. The physical QR code on the machine never changes.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Q: Why is the Delete button disabled?</div>
+    <div class="faq-answer">
+      Accidental deletion would break physical QR codes deployed on equipment. For project or file removal requests, contact the Software / IT Department.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Q: What if a QR code is damaged or stained on the shop floor?</div>
+    <div class="faq-answer">
+      QR Manager uses <strong>Level H error correction</strong>, tolerating up to 30% surface damage. If damage exceeds this threshold, reprint the label from the <strong>Projects</strong> table via <strong>Print QR</strong>.
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div>QR Manager Platform: <strong>qr.adexgroupe.com</strong> &bull; Technical Documentation</div>
+    <div>Confidential &bull; Internal Use Only</div>
+  </div>
+
+</body>
+</html>

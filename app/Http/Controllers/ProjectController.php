@@ -51,12 +51,21 @@ class ProjectController extends Controller
 
     public function index()
     {
+        $search = trim((string) request('search'));
+
         $projects = Project::query()
             ->withCount('documents')
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('sop_number', 'like', "%{$search}%");
+                });
+            })
             ->latest()
-            ->paginate(15);
+            ->paginate(15)
+            ->withQueryString();
 
-        return view('projects.index', compact('projects'));
+        return view('projects.index', compact('projects', 'search'));
     }
 
     public function print()

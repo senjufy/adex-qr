@@ -37,12 +37,92 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
         background: #fafafa;
     }
     .table-top-bar span {
         font-size: 0.88rem;
         font-weight: 700;
         color: #0f172a;
+    }
+    .search-form {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        padding: 0 1rem 0 1.05rem;
+        height: 42px;
+        width: 340px;
+        max-width: 100%;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .search-form:hover {
+        border-color: #cbd5e1;
+    }
+    .search-form:focus-within {
+        background: #fff;
+        border-color: var(--brand-blue);
+        box-shadow: 0 0 0 4px rgba(38, 136, 192, 0.12);
+    }
+    .search-form > svg {
+        color: #94a3b8;
+        flex-shrink: 0;
+        transition: color 0.18s ease;
+    }
+    .search-form:focus-within > svg {
+        color: var(--brand-blue);
+    }
+    .search-form input[type="text"],
+    .search-form input[type="text"]:focus {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        box-shadow: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #0f172a;
+        width: 100%;
+        padding: 0 2rem 0 0;
+        letter-spacing: 0.01em;
+    }
+    .search-form input::placeholder {
+        color: #94a3b8;
+        font-weight: 400;
+    }
+    .search-form .search-clear {
+        position: absolute;
+        top: 50%;
+        right: 0.55rem;
+        transform: translateY(-50%);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        color: #64748b;
+        text-decoration: none;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+    .search-form input:placeholder-shown + .search-clear {
+        display: none;
+    }
+    .search-form .search-clear svg {
+        width: 12px;
+        height: 12px;
+        display: block;
+    }
+    .search-form .search-clear:hover {
+        background: #ef4444;
+        color: #fff;
     }
     .sop-tag {
         background: #f1f5f9;
@@ -106,6 +186,19 @@
 <div class="erp-table-card">
     <div class="table-top-bar">
         <span>Total Records: {{ $projects->total() }}</span>
+        <form method="GET" action="{{ route('projects.index') }}" class="search-form">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search by project name or SOP..." autocomplete="off">
+            <a href="{{ route('projects.index') }}" class="search-clear" title="Clear search" aria-label="Clear search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </a>
+        </form>
     </div>
 
     <table>
@@ -177,8 +270,13 @@
             @empty
                 <tr>
                     <td colspan="6" style="padding: 3rem 1.5rem; text-align: center; color: #475569;">
-                        <p style="margin: 0 0 0.75rem 0; font-weight: 500;">No projects found in directory.</p>
-                        <a href="{{ route('projects.create') }}" class="btn" style="background: var(--brand-blue); font-size: 0.85rem;">Create Your First Project</a>
+                        @if(!empty($search))
+                            <p style="margin: 0 0 0.75rem 0; font-weight: 500;">No projects match "{{ $search }}".</p>
+                            <a href="{{ route('projects.index') }}" class="btn btn-secondary" style="font-size: 0.85rem;">Clear Search</a>
+                        @else
+                            <p style="margin: 0 0 0.75rem 0; font-weight: 500;">No projects found in directory.</p>
+                            <a href="{{ route('projects.create') }}" class="btn" style="background: var(--brand-blue); font-size: 0.85rem;">Create Your First Project</a>
+                        @endif
                     </td>
                 </tr>
             @endforelse

@@ -20,6 +20,9 @@ Here is a quick update regarding recent feedback on the QR stickers and project 
    * We have finalized the design for the official QR sticker that will ship directly on the product.
    * In addition, the entire platform UI has been redesigned for a cleaner, more intuitive workflow.
 
+**Note on Testing:**  
+Since user interface changes have been applied, kindly test thoroughly. The software team has tested the local version well and relies on your testing process for the live app.
+
 If you have any further feedback, kindly share it with the software department.
 
 Best regards,  

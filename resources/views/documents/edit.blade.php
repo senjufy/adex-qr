@@ -49,14 +49,14 @@
 
 <div class="card" style="max-width: 650px; margin: 0 auto;">
     <h2 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; font-weight: 700; color: #0f172a;">File Status & Archive</h2>
-    <p style="color: #64748b; font-size: 0.88rem; margin-bottom: 0.85rem;">File deletion is restricted to preserve physical QR code validity in the field.</p>
     <div class="mb-2" style="font-size: 0.9rem; color: #334155;">
         <strong>Attached File:</strong> {{ basename($document->current_file_path) }} ({{ number_format($document->current_file_size / 1024, 1) }} KB)
     </div>
-    <div style="display: flex; align-items: center; gap: 0.5rem;">
-        <button type="button" class="btn btn-danger" disabled>Delete Document</button>
-        <span style="color: #94a3b8; font-size: 0.8rem;">(Contact Software Dept)</span>
-    </div>
+    <form method="POST" action="{{ route('documents.destroy', $document) }}" onsubmit="return confirm('Delete this document permanently? This cannot be undone.');" style="display: flex; align-items: center; gap: 0.5rem;">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger">Delete Document</button>
+    </form>
 </div>
 
     <script>
